@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portofolio Rijal</title>
+  <style>
+    /* === VARIABEL WARNA === */
+    :root {
+      --bg-color: #0d1117;
+      --text-color: #c9d1d9;
+      --accent: #58a6ff;
+      --card-bg: #161b22;
+      --muted: #8b949e;
+    }
+    .light-mode {
+      --bg-color: #f6f8fa;
+      --text-color: #0d1117;
+      --accent: #1f6feb;
+      --card-bg: #ffffff;
+      --muted: #57606a;
+    }
+
+    /* === DASAR === */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      transition: background 0.5s, color 0.5s;
+      scroll-behavior: smooth;
+    }
+
+    /* === NAVBAR === */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      background-color: var(--card-bg);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo {
+      font-size: 1.5em;
+      font-weight: bold;
+      color: var(--accent);
+    }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+    .nav-links a {
+      color: var(--text-color);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    .menu-toggle {
+      display: none;
+      color: var(--accent);
+      font-size: 1.8em;
+      cursor: pointer;
+    }
+
+    /* Tombol Mode */
+    .theme-btn {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-size: 1.5em;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    .theme-btn:hover { transform: rotate(20deg); }
+
+    /* === HERO === */
+    .hero {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(180deg, var(--bg-color), var(--card-bg));
+      padding: 0 20px;
+    }
+    .hero h1 { font-size: 2.5em; }
+    .hero span { color: var(--accent); }
+    .hero p { margin: 20px 0; color: var(--muted); }
+    .btn {
+      background-color: var(--accent);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+    .btn:hover { background-color: #1f6feb; }
+
+    /* === SECTION UMUM === */
+    .section {
+      padding: 80px 60px;
+      text-align: center;
+    }
+    .section h2 {
+      color: var(--accent);
+      margin-bottom: 30px;
+      font-size: 2em;
+    }
+
+    /* === SKILL GRID === */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 15px;
+    }
+    .skill-card {
+      background-color: var(--card-bg);
+      padding: 20px;
+      border-radius: 8px;
+      transition: transform 0.3s, background 0.3s;
+    }
+    .skill-card:hover {
+      background-color: var(--accent);
+      color: #fff;
+      transform: translateY(-5px);
+    }
+
+    /* === PROYEK === */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .project-card {
+      background-color: var(--card-bg);
+      padding: 20px;
+      border-radius: 10px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 15px rgba(88, 166, 255, 0.2);
+    }
+
+    /* === PENDIDIKAN === */
+    .education-list {
+      list-style: none;
+      text-align: left;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .education-list li { margin-bottom: 10px; }
+
+    /* === KONTAK === */
+    .contact-info a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .contact-info a:hover { text-decoration: underline; }
+
+    /* === FOOTER === */
+    footer {
+      background-color: var(--card-bg);
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      font-size: 0.9em;
+    }
+
+    /* === ANIMASI FADE-IN === */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+    .fade-in.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        background: var(--card-bg);
+        position: absolute;
+        right: 0;
+        top: 70px;
+        width: 200px;
+        text-align: right;
+      }
+      .nav-links.active { display: flex; }
+      .menu-toggle { display: block; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">Rijal<span>.</span></div>
+      <ul class="nav-links">
+        <li><a href="#about">Tentang</a></li>
+        <li><a href="#skills">Keahlian</a></li>
+        <li><a href="#projects">Proyek</a></li>
+        <li><a href="#education">Pendidikan</a></li>
+        <li><a href="#contact">Kontak</a></li>
+      </ul>
+
+      <button id="theme-toggle" class="theme-btn" title="Ganti Mode">🌙</button>
+      <div class="menu-toggle">&#9776;</div>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero fade-in">
+    <div class="hero-content">
+      <h1>Halo, saya <span>Muhammad Rijal Akbar</span></h1>
+      <p>Mahasiswa dan calon Web Developer yang berfokus pada pengembangan website modern dan interaktif.</p>
+      <a href="#projects" class="btn">Lihat Proyek</a>
+    </div>
+  </section>
+
+  <!-- TENTANG -->
+  <section id="about" class="section fade-in">
+    <h2>Tentang Saya</h2>
+    <p>
+      Saya adalah seorang mahasiswa yang sedang mendalami dunia pengembangan web, dengan minat besar pada desain UI/UX dan logika backend.
+      Saya suka membuat website yang tidak hanya berfungsi dengan baik, tetapi juga enak dilihat dan digunakan.
+    </p>
+  </section>
+
+  <!-- KEAHLIAN -->
+  <section id="skills" class="section fade-in">
+    <h2>Keahlian & Skill</h2>
+    <div class="skills-grid">
+      <div class="skill-card">HTML5</div>
+      <div class="skill-card">CSS3</div>
+      <div class="skill-card">JavaScript</div>
+      <div class="skill-card">Responsive Design</div>
+      <div class="skill-card">Database (MySQL)</div>
+      <div class="skill-card">Git & GitHub</div>
+    </div>
+  </section>
+
+  <!-- PROYEK -->
+  <section id="projects" class="section fade-in">
+    <h2>Proyek</h2>
+    <div class="project-grid">
+      <div class="project-card">
+        <h3>Website Pendaftaran Mahasiswa</h3>
+        <p>Website sederhana untuk pendaftaran mahasiswa baru menggunakan HTML, CSS, dan JavaScript.</p>
+      </div>
+      <div class="project-card">
+        <h3>Toko Online Fashion</h3>
+        <p>Prototype e-commerce untuk remaja dengan fitur filter produk, keranjang, dan wishlist.</p>
+      </div>
+      <div class="project-card">
+        <h3>Portofolio Diri</h3>
+        <p>Website pribadi untuk menampilkan profil, skill, dan proyek (seperti yang sedang kamu lihat ini!).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PENDIDIKAN -->
+  <section id="education" class="section fade-in">
+    <h2>Pendidikan</h2>
+    <ul class="education-list">
+      <li><strong>UPN VETERAN JAKARTA</strong> — S1 SISTEM INFORMASI</li>
+      <li><strong>SMA Islam Assyafi'iah 02 Bekasi</strong> — Jurusan IPA (2022-2025)</li>
+    </ul>
+  </section>
+
+  <!-- KONTAK -->
+  <section id="contact" class="section fade-in contact">
+    <h2>Kontak</h2>
+    <p>Ingin bekerja sama atau sekadar berkenalan? Silakan hubungi saya:</p>
+    <div class="contact-info">
+      <p>Email: <a href="mailto:rijalakbar001@gmail.com">rijalakbar001@gmail.com</a></p>
+      <p>GitHub: <a href="https://github.com/rijal" target="_blank">github.com/rijal</a></p>
+      <p>LinkedIn: <a href="#" target="_blank">linkedin.com/in/rijal</a></p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 Rijal. Dibuat dengan ❤️ dan kopi.</p>
+  </footer>
+
+  <!-- === SCRIPT === -->
+  <script>
+    // Menu Toggle
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+    menuToggle.addEventListener("click", () => navLinks.classList.toggle("active"));
+
+    // Scroll Halus
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", e => {
+        e.preventDefault();
+        document.querySelector(link.getAttribute("href")).scrollIntoView({
+          behavior: "smooth"
+        });
+        navLinks.classList.remove("active");
+      });
+    });
+
+    // Toggle Mode
+    const themeToggle = document.getElementById("theme-toggle");
+    const body = document.body;
+    themeToggle.addEventListener("click", () => {
+      body.classList.toggle("light-mode");
+      themeToggle.textContent = body.classList.contains("light-mode") ? "🌞" : "🌙";
+    });
+
+    // Animasi Scroll (fade-in)
+    const fadeElements = document.querySelectorAll(".fade-in");
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+        }
+      });
+    });
+    fadeElements.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
